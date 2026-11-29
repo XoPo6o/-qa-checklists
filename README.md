@@ -1,14 +1,32 @@
-# QA Checklists
+# QA Checklists & Test Documentation
 
-A reusable QA knowledge base for testing web, mobile, and API projects.
+A reusable QA knowledge base for **web, mobile, and API testing**. This repository demonstrates how I structure test coverage, document defects, track execution, and make release-readiness decisions.
 
-The repository is organized by project. Shared templates and quality standards live separately so they can be reused without copying the same rules into every project.
+> A checklist describes what should be tested. A test result records what was actually tested. These are not interchangeable.
+
+## Quick navigation
+
+### Project example
+**[PoPoPo3 Salon — project QA pack](projects/popopo3-salon/README.md)**
+
+- [Functional checklist](projects/popopo3-salon/checklist.md)
+- [Execution results](projects/popopo3-salon/test-results.md)
+- [Bug reports](projects/popopo3-salon/bugs.md)
+
+### Reusable templates
+- [Web testing checklist](templates/web-checklist-template.md)
+- [Mobile testing checklist](templates/mobile-checklist-template.md)
+- [API testing checklist](templates/api-checklist-template.md)
+
+### QA standards
+- [Severity vs. priority](standards/severity-priority.md)
+- [Test execution statuses](standards/test-statuses.md)
+- [Release criteria](standards/release-criteria.md)
 
 ## Repository structure
 
-```
+```text
 .
-├── README.md
 ├── templates/
 │   ├── web-checklist-template.md
 │   ├── mobile-checklist-template.md
@@ -25,20 +43,37 @@ The repository is organized by project. Shared templates and quality standards l
     └── release-criteria.md
 ```
 
-## How to use
+## How I use the repository
 
-1. Create a folder under `projects/` for each new project.
-2. Copy the relevant template from `templates/`.
-3. Add project-specific scenarios and acceptance criteria.
-4. Record execution evidence and defects. Never mark a test as passed unless it was actually executed.
-5. Use the shared standards for status, severity, priority, and release decisions.
+1. Create a folder under `projects/` for each project.
+2. Select the relevant web, mobile, or API template.
+3. Add project-specific scenarios, boundaries, and acceptance criteria.
+4. Execute the checks and record the actual result.
+5. Link defects to reproducible steps and supporting evidence.
+6. Apply the shared severity, priority, and release criteria.
 
-## Status discipline
+## Test status discipline
 
-- **Not Run** — not executed yet.
-- **Pass** — executed and actual result matches expected result.
-- **Fail** — executed and actual result differs from expected result.
-- **Blocked** — execution is prevented by an external dependency or environment issue.
-- **Not Applicable** — scenario does not apply to this project, with a reason recorded.
+| Status | Meaning |
+|---|---|
+| **Not Run** | The scenario has not been executed. |
+| **Pass** | It was executed and the actual result matched the expected result. |
+| **Fail** | It was executed and the actual result differed from the expected result. |
+| **Blocked** | An external dependency or environment issue prevents execution. |
+| **Not Applicable** | The scenario does not apply; the reason is documented. |
 
-A checklist is a test plan, not proof of successful testing. Execution results must be supported by evidence where practical.
+## Quality principles
+
+- Keep expected and actual results explicit.
+- Make bug reports reproducible and actionable.
+- Separate severity (impact) from priority (urgency).
+- Do not convert unexecuted checks into passing results.
+- Record blockers and evidence instead of hiding incomplete coverage.
+
+## Portfolio
+
+This repository is part of my QA portfolio:
+
+- [Main QA portfolio](https://github.com/XoPo6o/qa-testing-portfolio)
+- [Python / Pytest / Playwright automation](https://github.com/XoPo6o/PytestNeemo)
+- [All GitHub repositories](https://github.com/XoPo6o?tab=repositories)
